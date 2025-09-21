@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendergrid – Projects</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Uploadcare -->
+<script>
+  UPLOADCARE_PUBLIC_KEY = "b15db6f707946b330f34"; // replace with your key
+</script>
+<script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+
+</head>
+<body>
+
+<section class="project-section">
+  <h1>Welcome, User123</h1>
+  <p>Select a project to download and earn credits!</p>
+
+  <!-- ===== Your Real Project ===== -->
+  <div class="project-card">
+    <img src="assets/project1.png" alt="Your Project">
+    <h2>Pizza Boy</h2>
+    <p>File Size: 1.7 MB | <span class="credits">Earn: 10 Credits</span></p>
+    <a href="myscene.blend" download class="btn">Download .blend</a>
+
+    <!-- Upload inside this card -->
+    <h3>Upload Your Render</h3>
+    <p>Drag & drop your rendered image here:</p>
+    <input type="hidden" role="uploadcare-uploader" 
+           data-public-key="b15db6f707946b330f34" 
+           class="uploadcare-input">
+    <img class="preview" alt="Preview of uploaded image" style="display:none;">
+  </div>
+
+  <!-- ===== Dummy Project 1 ===== -->
+  <div class="project-card">
+    <img src="assets/blend_logo.png" alt="Dummy Project 1">
+    <h2>Dummy Project 1</h2>
+    <p>File Size: 2 MB | <span class="credits">Earn: 5 Credits</span></p>
+    <a href="dummy1.blend" download class="btn">Download .blend</a>
+    <p style="color:#666; font-size:0.9rem;">Upload disabled for dummy projects</p>
+  </div>
+
+  <!-- ===== Dummy Project 2 ===== -->
+  <div class="project-card">
+    <img src="assets/blend_logo.png" alt="Dummy Project 2">
+    <h2>Dummy Project 2</h2>
+    <p>File Size: 2.5 MB | <span class="credits">Earn: 6 Credits</span></p>
+    <a href="dummy2.blend" download class="btn">Download .blend</a>
+    <p style="color:#666; font-size:0.9rem;">Upload disabled for dummy projects</p>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.uploadcare-input').forEach(function(input) {
+  const widget = uploadcare.Widget(input);
+  const preview = input.parentElement.querySelector('.preview');
+
+  widget.onUploadComplete(function(info) {
+    console.log("Uploaded file URL:", info.cdnUrl);
+    if(info.name.match(/\.(jpg|jpeg|png|gif)$/i)) {
+      preview.src = info.cdnUrl;
+      preview.style.display = 'block';
+    } else {
+      alert("File uploaded! Non-image files cannot preview.");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

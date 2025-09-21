@@ -1,0 +1,195 @@
+/* === Basic Setup === */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #0a0a0f, #1a002b);
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  animation: pageFade 1s forwards;
+}
+
+/* Fade-in page */
+@keyframes pageFade {
+  from { opacity: 0; } 
+  to { opacity: 1; }
+}
+
+/* Neon Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05); /* translucent */
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* Swipe effect */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  transition: all 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%; /* swipe across button */
+}
+
+.btn:hover {
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 25px rgba(255,255,255,0.7);
+}
+
+
+/* Pulse Glow Animation */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 20px #0ff, 0 0 40px #00f; }
+  100% { box-shadow: 0 0 40px #0ff, 0 0 80px #00f; }
+}
+
+/* === Home Page === */
+.get-started {
+  height: 100vh;
+  background: url('assets/nightcity.jpg') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.get-started h1 {
+  font-size: 4rem;
+  color: #ff0033; /* red */
+  text-shadow: 
+    0 0 5px #000,       /* black base glow */
+    0 0 15px #ff0033,   /* red neon glow */
+    0 0 30px #ff3366;   /* pinkish outer glow */
+  animation: floatText 3s ease-in-out infinite, neonFlicker 2s infinite;
+}
+.rendergrid-title {
+    font-size: 5rem;           /* make it large */
+    color: transparent;         /* no fill */
+    -webkit-text-stroke: 2px #fff; /* white outline */
+    text-transform: uppercase;  /* optional, makes it uppercase */
+    letter-spacing: 2px;        /* optional, for style */
+    text-align: center;
+}
+
+
+.get-started p {
+  font-size: 1.5rem;
+  margin: 20px 0;
+  color: #c8a2ff; /* soft purple for futuristic theme */
+  text-shadow: 0 0 10px #8a2be2; /* subtle purple glow */
+}
+
+
+
+/* Neon Floating & Flicker Animations */
+@keyframes floatText {
+  0% { transform: translateY(0);}
+  50% { transform: translateY(-10px);}
+  100% { transform: translateY(0);}
+}
+@keyframes neonFlicker {
+  0%, 100% { text-shadow: 0 0 15px #0ff, 0 0 30px #00f; }
+  50% { text-shadow: 0 0 25px #0ff, 0 0 50px #00f; }
+}
+
+/* === Project Page === */
+.project-section {
+  padding: 60px 20px;
+}
+
+/* Project Cards */
+.project-card {
+  display: inline-block;
+  margin: 15px;
+  padding: 20px;
+  border: 2px solid #0ff;
+  border-radius: 15px;
+  width: 250px;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #00f;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px #0ff, 0 0 50px #00f, 0 0 70px #0ff;
+}
+.project-card img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* Neon Credits */
+.project-card .credits {
+  font-weight: bold;
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff;
+  transition: all 0.3s ease;
+}
+.project-card .credits:hover {
+  color: #0ff;
+  text-shadow: 0 0 15px #0ff, 0 0 30px #0ff, 0 0 50px #00f;
+}
+
+/* Upload Preview */
+#preview {
+  margin-top: 20px;
+  max-width: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #00f;
+  display: none;
+}
+
+/* Particle Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(0,255,255,0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+  animation: moveParticles 10s linear infinite;
+  pointer-events: none;
+}
+@keyframes moveParticles {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}
+
+/* Scanline Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,255,255,0.05) 0px,
+    rgba(0,255,255,0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  animation: scanlineMove 2s linear infinite;
+}
+@keyframes scanlineMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
